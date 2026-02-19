@@ -1,0 +1,165 @@
+/* Reset some default styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f7f9fc;
+    color: #333;
+}
+
+header {
+    background-color: #009688;
+    padding: 10px 20px;
+}
+
+header .logo h1 {
+    color: white;
+    font-size: 30px;
+}
+
+header ul {
+    list-style: none;
+    display: flex;
+    justify-content: flex-end;
+}
+
+header ul li {
+    margin-left: 20px;
+}
+
+header ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+header .login-btn {
+    background-color: #ff7043;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+header .login-btn:hover {
+    background-color: #ff5722;
+}
+
+.hero {
+    background-color: #00bfae;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h2 {
+    font-size: 50px;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+.cta-button {
+    background-color: #ff7043;
+    color: white;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-top: 20px;
+    display: inline-block;
+}
+
+.cta-button:hover {
+    background-color: #ff5722;
+}
+
+.about, .donate {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.about h2, .donate h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.donation-options {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 30px;
+}
+
+.donation-options .option {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 30%;
+}
+
+footer {
+    background-color: #222;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+footer .socials a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+}
+/* Donation Form Section */
+.donation-form {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.donation-form h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.donation-form form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.donation-form label {
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.donation-form input, 
+.donation-form select, 
+.donation-form textarea {
+    padding: 10px;
+    margin: 10px;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+}
+
+.donation-form button {
+    padding: 15px 30px;
+    background-color: #ff7043;
+    color: white;
+    border: none;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.donation-form button:hover {
+    background-color: #ff5722;
+}

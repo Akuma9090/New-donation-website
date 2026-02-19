@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate Now - DonateNow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background: #f7f9fc; margin:0; padding:0; }
+        header { background:#009688; padding:15px 30px; color:white; }
+        nav ul { list-style:none; display:flex; gap:20px; }
+        nav ul li a { color:white; text-decoration:none; font-weight:600; }
+        .donation-form { max-width:600px; margin:50px auto; background:white; padding:30px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+        .donation-form h2 { text-align:center; margin-bottom:30px; color:#333; }
+        .donation-form label { display:block; margin-top:15px; font-weight:500; }
+        .donation-form input, .donation-form select, .donation-form textarea { width:100%; padding:10px; margin-top:5px; border-radius:6px; border:1px solid #ccc; }
+        .donation-form button { margin-top:20px; width:100%; padding:12px; background:#009688; color:white; border:none; border-radius:6px; cursor:pointer; font-size:16px; }
+        .donation-form button:hover { background:#00796b; }
+        .hidden { display:none; }
+        footer { text-align:center; padding:20px; background:#222; color:white; margin-top:50px; }
+        footer .socials { margin-top:10px; }
+        footer .socials a { color:white; margin:0 10px; text-decoration:none; }
+    </style>
+</head>
+<body>
+<header>
+    <nav>
+        <div class="logo">
+            <h1>Donate Now</h1>
+        </div>
+        <ul>
+            <li><a href="index.html#about">Home</a></li>
+            <li><a href="donate.html#donate">Donate</a></li>
+            <li><a href="contact.html#contact">Contact</a></li>
+            <li><a href="login.html" class="login-btn">Login</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="donation-form" id="donate">
+    <h2>Make a Donation</h2>
+    <form action="process_donation.php" method="POST">
+        <label for="donation-type">Donation Type</label>
+        <select name="donation_type" id="donation-type" required>
+            <option value="money">Money</option>
+            <option value="items">Items</option>
+            <option value="volunteer">Volunteer</option>
+        </select>
+
+        <!-- Money donation field -->
+        <div id="money-fields">
+            <label for="amount">Amount (if monetary donation):</label>
+            <input type="number" name="amount" id="amount" placeholder="Enter amount" min="1" step="any">
+        </div>
+
+        <!-- Item donation fields -->
+        <div id="item-fields" class="hidden">
+            <label for="item_name">Item Name:</label>
+            <input type="text" name="item_name" id="item_name" placeholder="Name of the item">
+
+            <label for="item_description">Item Description:</label>
+            <textarea name="item_description" id="item_description" rows="4" placeholder="Describe the item"></textarea>
+        </div>
+
+        <!-- Message field -->
+        <label for="message">Message (Optional):</label>
+        <textarea name="message" id="message" rows="4" placeholder="Leave a message with your donation"></textarea>
+        
+        <button type="submit" class="cta-button">Donate Now</button>
+    </form>
+</section>
+
+
+<footer>
+    <p>&copy; 2026 DonateNow. All rights reserved.</p>
+    <div class="socials">
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+    </div>
+</footer>
+
+<script>
+    const donationType = document.getElementById('donation-type');
+    const moneyFields = document.getElementById('money-fields');
+    const itemFields = document.getElementById('item-fields');
+
+    donationType.addEventListener('change', function() {
+        if(this.value === 'money'){
+            moneyFields.classList.remove('hidden');
+            itemFields.classList.add('hidden');
+        } else if(this.value === 'items'){
+            moneyFields.classList.add('hidden');
+            itemFields.classList.remove('hidden');
+        } else {
+            // Volunteer selected
+            moneyFields.classList.add('hidden');
+            itemFields.classList.add('hidden');
+        }
+    });
+</script>
+</body>
+</html>
